@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<!-- saved from url=(0052)https://www.genspark.ai/api/page_private?id=ztvmjvvz -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><script src="chrome-extension://gehmmocbbkpblljhkekmfhjpfbkclbph/content/pageScripts/dashlane-webkit-animation-page-script.js" id="dashlane_webkit_animation"></script><script src="chrome-extension://gehmmocbbkpblljhkekmfhjpfbkclbph/content/pageScripts/dashlane-shadow-dom-page-script.js" id="dashlane_shadow_dom"></script><script src="chrome-extension://gehmmocbbkpblljhkekmfhjpfbkclbph/content/pageScripts/dashlane-webauthn-page-script.js" id="dashlane_webauthn" name="forward_webauthn_ready"></script>
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SSHCO Health Data Dashboard</title>
+    <link href="./tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./all.min.css">
+    <script src="./chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #14b8a6 0%, #8b5cf6 25%, #ec4899 50%, #f97316 75%, #eab308 90%, #22c55e 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        .stat-card {
+            background: linear-gradient(145deg, #ffffff 0%, #f8fafc 100%);
+            border-left: 4px solid;
+        }
+        .teal-border { border-left-color: #14b8a6; }
+        .purple-border { border-left-color: #8b5cf6; }
+        .pink-border { border-left-color: #ec4899; }
+        .orange-border { border-left-color: #f97316; }
+        .yellow-border { border-left-color: #eab308; }
+        .green-border { border-left-color: #22c55e; }
+        .brand-teal { color: #14b8a6; }
+        .brand-purple { color: #8b5cf6; }
+        .brand-pink { color: #ec4899; }
+        .brand-orange { color: #f97316; }
+        .brand-yellow { color: #eab308; }
+        .brand-green { color: #22c55e; }
+        .icon-large { font-size: 2.5rem; }
+        .health-impact-icon { font-size: 3rem; margin-bottom: 1rem; }
+         {
+            body { -webkit-print-color-adjust: exact; color-adjust: exact; }
+            .no-print { display: none !important; }
+        }
+    </style>
+<style>
+    .genspark-notice-dialog {
+      display: flex;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 10001;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .genspark-notice-content {
+      background-color: white;
+      border-radius: 8px;
+      max-width: 600px;
+      width: 90%;
+      box-sizing: border-box;
+      padding: 10px 30px 30px 30px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      font-size: 16px;
+    }
+
+    .genspark-notice-title {
+      color: #000;
+      font-family: Arial;
+      font-size: 20px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+    }
+
+    .genspark-notice-list {
+      margin: 24px 0;
+      
+      color: #606366;
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 150%;
+      padding-left: 12px;
+    }
+
+    .genspark-notice-list li {
+      margin-bottom: 12px;
+      list-style-type: disc;
+    }
+
+    .genspark-notice-list li a {
+      color: #606366;
+      text-decoration: underline;
+    }
+
+    .genspark-notice-checkbox {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+
+      color: #232425;
+
+      font-family: Arial;
+      font-size: 14px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: normal;
+    }
+
+    .genspark-notice-actions {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+      
+    .genspark-notice-ok {
+      color: #232425;
+
+      text-align: center;
+      font-family: Arial;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 150%; 
+
+      cursor: pointer;
+      display: flex;
+      height: 40px;
+      padding: 6px 14px;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      align-self: stretch;
+      border-radius: 8px;
+      border: 1px solid #000;
+      box-sizing: border-box;
+      width: 100%;
+    }
+  </style></head>
+<body class="bg-gray-50 font-sans">
+    <!-- Header -->
+    <header class="gradient-bg text-white py-8">
+        <div class="container mx-auto px-6">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold mb-4">South Side Healthy Community Organization</h1>
+                <p class="text-xl mb-2">Health Data Dashboard</p>
+                <p class="text-lg opacity-90">Serving ~1 Million Residents Across 15 ZIP Codes</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mission Statement -->
+    <section class="py-8 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold mb-4 brand-purple">Our Mission</h2>
+                <p class="text-lg text-gray-700 leading-relaxed">
+                    The South Side Healthy Community Organization (SSHCO) is committed to improving health outcomes and reducing health disparities for residents of Chicago's South Side communities. Through collaborative partnerships with healthcare providers, community organizations, and residents, we work to address social determinants of health, expand access to quality healthcare services, and build a healthier, more equitable future for all South Side residents.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Impact Overview -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 brand-teal">Health Impact Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="stat-card teal-border p-6 rounded-lg card-shadow text-center">
+                    <i class="fas fa-heartbeat health-impact-icon brand-teal"></i>
+                    <h3 class="text-xl font-semibold mb-2">Life Expectancy Gap</h3>
+                    <p class="text-3xl font-bold brand-teal mb-2">11.4 Years</p>
+                    <p class="text-sm text-gray-600">Between Black and non-Black residents (2022 data)</p>
+                </div>
+                <div class="stat-card purple-border p-6 rounded-lg card-shadow text-center">
+                    <i class="fas fa-baby health-impact-icon brand-purple"></i>
+                    <h3 class="text-xl font-semibold mb-2">Infant Mortality</h3>
+                    <p class="text-3xl font-bold brand-purple mb-2">10x Higher</p>
+                    <p class="text-sm text-gray-600">Than affluent neighborhoods</p>
+                </div>
+                <div class="stat-card pink-border p-6 rounded-lg card-shadow text-center">
+                    <i class="fas fa-ambulance health-impact-icon brand-pink"></i>
+                    <h3 class="text-xl font-semibold mb-2">ER Visits</h3>
+                    <p class="text-3xl font-bold brand-pink mb-2">250%</p>
+                    <p class="text-sm text-gray-600">Above city average</p>
+                </div>
+                <div class="stat-card orange-border p-6 rounded-lg card-shadow text-center">
+                    <i class="fas fa-user-md health-impact-icon brand-orange"></i>
+                    <h3 class="text-xl font-semibold mb-2">Provider Shortage</h3>
+                    <p class="text-3xl font-bold brand-orange mb-2">100+</p>
+                    <p class="text-sm text-gray-600">Primary care providers needed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community Advisory Committee Support -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-green">How the Community Advisory Committee Assists SSHCO</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="p-6 rounded-lg card-shadow stat-card green-border">
+                    <i class="fas fa-users icon-large brand-green mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Community Engagement</h3>
+                    <p class="text-gray-700">Facilitate resident input and feedback on health initiatives and program development</p>
+                </div>
+                <div class="p-6 rounded-lg card-shadow stat-card teal-border">
+                    <i class="fas fa-bullhorn icon-large brand-teal mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Advocacy Support</h3>
+                    <p class="text-gray-700">Champion policy changes and resource allocation to address health disparities</p>
+                </div>
+                <div class="p-6 rounded-lg card-shadow stat-card purple-border">
+                    <i class="fas fa-chart-line icon-large brand-purple mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Program Oversight</h3>
+                    <p class="text-gray-700">Monitor program effectiveness and recommend improvements based on community needs</p>
+                </div>
+                <div class="p-6 rounded-lg card-shadow stat-card pink-border">
+                    <i class="fas fa-handshake icon-large brand-pink mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Partnership Development</h3>
+                    <p class="text-gray-700">Connect SSHCO with community organizations and stakeholders for collaborative initiatives</p>
+                </div>
+                <div class="p-6 rounded-lg card-shadow stat-card orange-border">
+                    <i class="fas fa-graduation-cap icon-large brand-orange mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Education &amp; Outreach</h3>
+                    <p class="text-gray-700">Support health education programs and community awareness campaigns</p>
+                </div>
+                <div class="p-6 rounded-lg card-shadow stat-card yellow-border">
+                    <i class="fas fa-clipboard-check icon-large brand-yellow mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-3">Strategic Planning</h3>
+                    <p class="text-gray-700">Provide guidance on long-term strategic direction and priority setting</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ZIP Code Demographics -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-purple">Residents by ZIP Code</h2>
+            <div class="bg-white p-6 rounded-lg card-shadow">
+                <canvas id="zipCodeChart" style="height: 400px; display: block; box-sizing: border-box; width: 1440px;" width="1440" height="400"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Health Disparities -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-pink">Key Health Disparities</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-red-50 p-6 rounded-lg card-shadow border-l-4 border-red-500">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4">
+                        <i class="fas fa-exclamation-triangle mr-3"></i>
+                        Extreme Life Expectancy Gap
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Englewood:</span>
+                            <span class="text-red-600 font-bold">~60 years</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">Streeterville:</span>
+                            <span class="text-green-600 font-bold">89-92 years</span>
+                        </div>
+                        <div class="border-t pt-3 mt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold text-lg">Difference:</span>
+                                <span class="text-2xl font-bold text-red-700">30+ Years</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-blue-50 p-6 rounded-lg card-shadow border-l-4 border-blue-500">
+                    <h3 class="text-2xl font-bold text-blue-700 mb-4">
+                        <i class="fas fa-calculator mr-3"></i>
+                        ER Visit Economic Impact
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">National Average ER Cost:</span>
+                            <span class="text-blue-600 font-bold">$750</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="font-semibold">South Side ER Cost (250% above):</span>
+                            <span class="text-orange-600 font-bold">$2,625</span>
+                        </div>
+                        <div class="border-t pt-3 mt-3">
+                            <div class="flex justify-between items-center">
+                                <span class="font-bold">Annual Economic Burden:</span>
+                                <span class="text-2xl font-bold text-red-700">$47M+</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2">Based on estimated 25,000+ excess ER visits annually</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Health Outcomes by Category -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-12 brand-orange">Health Outcomes by Category</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="stat-card teal-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-heartbeat icon-large brand-teal mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Maternal Health</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Severe Maternal Morbidity:</strong> 100+ per 10,000 deliveries</li>
+                        <li><strong>Prenatal Care:</strong> 40% receive inadequate care</li>
+                        <li><strong>Birth Outcomes:</strong> Higher rates of low birth weight</li>
+                    </ul>
+                </div>
+                <div class="stat-card purple-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-brain icon-large brand-purple mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Mental Health</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>ED Visits:</strong> 2.5x higher than city average</li>
+                        <li><strong>Provider Access:</strong> Limited mental health services</li>
+                        <li><strong>Community Impact:</strong> Affects all age groups</li>
+                    </ul>
+                </div>
+                <div class="stat-card pink-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-user-md icon-large brand-pink mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Healthcare Access</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Primary Care:</strong> 100+ providers needed</li>
+                        <li><strong>OB Specialists:</strong> 60+ specialists needed</li>
+                        <li><strong>Residents Leaving Community for Care:</strong> 50%+</li>
+                    </ul>
+                </div>
+                <div class="stat-card orange-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-baby icon-large brand-orange mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Infant Health</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Infant Mortality:</strong> 10x higher than affluent areas</li>
+                        <li><strong>Birth Weight:</strong> Higher rates of low birth weight</li>
+                        <li><strong>Immunizations:</strong> Lower vaccination rates</li>
+                    </ul>
+                </div>
+                <div class="stat-card yellow-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-heartbeat icon-large brand-yellow mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Chronic Disease</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>Diabetes:</strong> Higher prevalence rates</li>
+                        <li><strong>Hypertension:</strong> Increased occurrence</li>
+                        <li><strong>Heart Disease:</strong> Leading cause of mortality</li>
+                    </ul>
+                </div>
+                <div class="stat-card green-border p-6 rounded-lg card-shadow">
+                    <i class="fas fa-ambulance icon-large brand-green mb-4"></i>
+                    <h3 class="text-xl font-semibold mb-4">Emergency Care</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><strong>ER Visit Rate:</strong> 250% above city average</li>
+                        <li><strong>Average Cost:</strong> $2,625 per visit</li>
+                        <li><strong>Preventable Visits:</strong> High percentage</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Determinants -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-teal">Social Determinants of Health</h2>
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-yellow-50 p-8 rounded-lg card-shadow border-l-4 border-yellow-500">
+                    <h3 class="text-2xl font-bold text-yellow-700 mb-4">
+                        <i class="fas fa-home mr-3"></i>
+                        Hardship Index
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">South Side Communities</h4>
+                            <p class="text-3xl font-bold text-red-600 mb-2">70-91</p>
+                            <p class="text-sm text-gray-600">Indicating severe economic hardship affecting housing, employment, education, and income stability</p>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-semibold mb-3">Affluent Areas</h4>
+                            <p class="text-3xl font-bold text-green-600 mb-2">5-17</p>
+                            <p class="text-sm text-gray-600">Representing economic stability with better access to resources and opportunities</p>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-white rounded-lg">
+                        <p class="text-sm text-gray-700">
+                            <strong>Impact:</strong> Higher hardship scores correlate directly with poorer health outcomes, limited healthcare access, and reduced life expectancy across South Side communities.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Healthcare Partners -->
+    <section class="py-12 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-purple">Healthcare Partners</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-hospital brand-teal mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Advocate Trinity Hospital</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-clinic-medical brand-purple mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Beloved Community Health Center</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-user-md brand-pink mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Chicago Family Health Center</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-pills brand-orange mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Cottage Grove Pharmacy</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-heart brand-yellow mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Esperanza Health Centers</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-users-cog brand-green mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Friends Family Health Center</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-hospital-alt brand-teal mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Mercy Hospital &amp; Medical Center</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-door-open brand-purple mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Open Door Health Center</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-cross brand-pink mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Saint Bernard Hospital</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-stethoscope brand-orange mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">TCA Health</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-university brand-yellow mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">University of Chicago Medicine</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-home-alt brand-green mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">VNA Health Care</h3>
+                </div>
+                <div class="bg-white p-4 rounded-lg card-shadow text-center">
+                    <i class="fas fa-prescription-bottle brand-teal mb-2 text-2xl"></i>
+                    <h3 class="font-semibold">Walgreens</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Governance Structure -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl font-bold text-center mb-8 brand-green">Governance Structure</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="text-center p-6 bg-gray-50 rounded-lg card-shadow">
+                    <i class="fas fa-crown icon-large brand-teal mb-4"></i>
+                    <h3 class="text-lg font-semibold">Board Chair</h3>
+                    <p class="text-gray-700">Michelle Blakely</p>
+                    <p class="text-sm text-gray-500">Advocate Trinity</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg card-shadow">
+                    <i class="fas fa-user-tie icon-large brand-purple mb-4"></i>
+                    <h3 class="text-lg font-semibold">Vice Chair</h3>
+                    <p class="text-gray-700">Margie Johnson</p>
+                    <p class="text-sm text-gray-500">Beloved</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg card-shadow">
+                    <i class="fas fa-file-alt icon-large brand-pink mb-4"></i>
+                    <h3 class="text-lg font-semibold">Secretary Treasurer</h3>
+                    <p class="text-gray-700">Christa Hamilton</p>
+                    <p class="text-sm text-gray-500">UCAN</p>
+                </div>
+                <div class="text-center p-6 bg-gray-50 rounded-lg card-shadow">
+                    <i class="fas fa-briefcase icon-large brand-orange mb-4"></i>
+                    <h3 class="text-lg font-semibold">CEO</h3>
+                    <p class="text-gray-700">Kimberly Hobson</p>
+                    <p class="text-sm text-gray-500">SSHCO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Sources -->
+    <section class="py-8 bg-gray-100">
+        <div class="container mx-auto px-6">
+            <h2 class="text-2xl font-bold text-center mb-6 brand-teal">Data Sources</h2>
+            <div class="text-center space-y-2 text-sm text-gray-600">
+                <p>Chicago Department of Public Health (CDPH) | American Medical Association</p>
+                <p>Illinois Health and Family Services (HFS) | Chicago Health Atlas</p>
+                <p>Healthcare Cost and Utilization Project (HCUP) | National Vital Statistics System</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="gradient-bg text-white py-6">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-sm opacity-90">
+                Dashboard created by Guy Fuller, President and CEO of ALLSTAR Partners
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // ZIP Code Demographics Chart
+        const zipCodes = ['60619', '60620', '60621', '60628', '60629', '60636', '60637', '60649', '60653', '60827', '60617', '60633', '60634', '60643', '60652'];
+        const populations = [54000, 42000, 38000, 35000, 83000, 28000, 47000, 52000, 19000, 23000, 31000, 15000, 29000, 41000, 33000];
+
+        const ctx = document.getElementById('zipCodeChart').getContext('2d');
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: zipCodes,
+                datasets: [{
+                    label: 'Population',
+                    data: populations,
+                    backgroundColor: [
+                        '#14b8a6', '#8b5cf6', '#ec4899', '#f97316', '#eab308', '#22c55e',
+                        '#14b8a6', '#8b5cf6', '#ec4899', '#f97316', '#eab308', '#22c55e',
+                        '#14b8a6', '#8b5cf6', '#ec4899'
+                    ],
+                    borderColor: '#ffffff',
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    title: {
+                        display: true,
+                        text: 'Population Distribution Across SSHCO Service Area',
+                        font: {
+                            size: 16,
+                            weight: 'bold'
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        ticks: {
+                            callback: function(value) {
+                                return value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        ticks: {
+                            maxRotation: 45
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+<script defer="" src="./vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon="{&quot;rayId&quot;:&quot;97266a781d58949c&quot;,&quot;serverTiming&quot;:{&quot;name&quot;:{&quot;cfExtPri&quot;:true,&quot;cfEdge&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfL4&quot;:true,&quot;cfSpeedBrain&quot;:true,&quot;cfCacheStatus&quot;:true}},&quot;version&quot;:&quot;2025.8.0&quot;,&quot;token&quot;:&quot;4edd5f8ec12a48cfa682ab8261b80a79&quot;}" crossorigin="anonymous"></script>
+
+
+    <script id="html_badge_script1">
+        window.__genspark_remove_badge_link = "https://www.genspark.ai/api/html_badge/" +
+            "remove_badge?token=To%2FBnjzloZ3UfQdcSaYfDmPnMqyAXQvV6g86qULCSdQsTsAAM%2FMbiJOovi%2BfYmmfm9HX5wLBfs9b8tXimBLmuT7ZE7NFqTkD4gVMcQdFNvTyJIB9GEn6j1UNaKrAJ%2FxdSK7imB89YKLBPgbpDg6PsSQ50P586FNqtG90TV7FfOAwk8Dn17G%2BFQfzxTVYnYHfDT3arJoR6JD5OfhmxneLMHjtCm2wrnog4tuD74gH9blaoj2U0%2FUGlxvaClWx%2BXPPdVHdRotiQC567E1%2FA02s22uT2gzj%2FeBMI8jtNNc4i0%2BdL4yZrtzHMmrge8caGbjHaQ8EckWO39UFytEdkvQdRiyLU7hWBOtajJDqingY99kSE06VoLtg%2FzBFeKsNWKFAC9mUZfmPrNthrtJuQUdM%2F5nH0VwiEktMBDgsDqOskfmiMF9ZgdUM%2FyI8qHdI%2F0qFKM6MzuqeOwnxw2OISmak2rNC705lWCF2NoJYNpnaad0NxSWfgcm48TK8v%2BCmFK9G4NvEyunQ6Kp0pw%2Bd6NgASg%3D%3D";
+        window.__genspark_locale = "en-US";
+        window.__genspark_token = "To/BnjzloZ3UfQdcSaYfDmPnMqyAXQvV6g86qULCSdQsTsAAM/MbiJOovi+fYmmfm9HX5wLBfs9b8tXimBLmuT7ZE7NFqTkD4gVMcQdFNvTyJIB9GEn6j1UNaKrAJ/xdSK7imB89YKLBPgbpDg6PsSQ50P586FNqtG90TV7FfOAwk8Dn17G+FQfzxTVYnYHfDT3arJoR6JD5OfhmxneLMHjtCm2wrnog4tuD74gH9blaoj2U0/UGlxvaClWx+XPPdVHdRotiQC567E1/A02s22uT2gzj/eBMI8jtNNc4i0+dL4yZrtzHMmrge8caGbjHaQ8EckWO39UFytEdkvQdRiyLU7hWBOtajJDqingY99kSE06VoLtg/zBFeKsNWKFAC9mUZfmPrNthrtJuQUdM/5nH0VwiEktMBDgsDqOskfmiMF9ZgdUM/yI8qHdI/0qFKM6MzuqeOwnxw2OISmak2rNC705lWCF2NoJYNpnaad0NxSWfgcm48TK8v+CmFK9G4NvEyunQ6Kp0pw+d6NgASg==";
+    </script>
+    
+    <script id="html_notice_dialog_script" src="./notice_dialog.js"></script>
+    </body></html>
